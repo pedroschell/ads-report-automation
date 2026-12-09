@@ -86,7 +86,7 @@ public class MetaClient {
         return leads;
     }
 
-    /** Token do cofre do MATRIX Pack, via pwsh. Fica só em memória. */
+    /** Token do cofre, via pwsh. Fica só em memória. */
     private String lerTokenDoCofre(String moduloDoCofre, String slot) throws IOException, InterruptedException {
         String comandoPowerShell = "Import-Module '" + moduloDoCofre + "' -DisableNameChecking -WarningAction SilentlyContinue; "
                 + "[Console]::Out.Write((Get-VaultSecret -Name '" + slot + "'))";

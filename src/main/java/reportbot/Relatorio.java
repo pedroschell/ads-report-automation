@@ -74,27 +74,41 @@ public final class Relatorio {
         texto.append("\n");
         texto.append("*Meta Ads*\n");
 
+        boolean pauaEscrito = false;
         for (Map.Entry<String, List<Campanha>> grupo : grupos.entrySet()) {
+            if (grupo.getKey().equals(OUTRAS)) {
+                texto.append("\n");
+                texto.append(textoDoPaua(periodo, pauaAtual, pauaMesAnterior, pauaAnoAnterior));
+                pauaEscrito = true;
+            }
             texto.append("\n");
             texto.append(textoDoGrupo(grupo.getKey(), grupo.getValue(), planejado, periodo));
         }
+        if (!pauaEscrito) {
+            texto.append("\n");
+            texto.append(textoDoPaua(periodo, pauaAtual, pauaMesAnterior, pauaAnoAnterior));
+        }
 
         texto.append("\n");
-        texto.append("• Google Ads: ").append(reaisComCentavos(totalGoogle)).append("\n");
+        texto.append("• *Google Ads* : ").append(reaisComCentavos(totalGoogle)).append("\n");
 
         for (Map.Entry<String, Double> destaque : destaques.entrySet()) {
             texto.append("• ").append(destaque.getKey()).append(": ").append(reaisComCentavos(destaque.getValue())).append("\n");
         }
+        return texto.toString();
+    }
 
-        if (Double.isNaN(pauaAtual)) {
-            texto.append("• Pauá: (conta ainda não configurada no bot)");
+    /** Bloco da venda de ingressos: mês atual, mês anterior e ano anterior. */
+    private static String textoDoPaua(Periodo periodo, double atual, double mesAnterior, double anoAnterior) {
+        StringBuilder texto = new StringBuilder();
+        texto.append("*Pauá - Venda de Ingressos*:\n");
+        if (Double.isNaN(atual)) {
+            texto.append("     • (conta ainda não configurada no bot)\n");
             return texto.toString();
         }
-
-        texto.append("• Pauá:\n");
-        texto.append("• ").append(periodo.rotuloMes()).append(": ").append(reaisCurto(pauaAtual)).append("\n");
-        texto.append("• ").append(periodo.deslocado(-1).rotuloMes()).append(": ").append(reaisCurto(pauaMesAnterior)).append("\n");
-        texto.append("• ").append(periodo.deslocado(-12).rotuloMes()).append(": ").append(reaisCurto(pauaAnoAnterior));
+        texto.append("     • ").append(periodo.rotuloMes()).append(": ").append(reaisCurto(atual)).append("\n");
+        texto.append("     • ").append(periodo.deslocado(-1).rotuloMes()).append(": ").append(reaisCurto(mesAnterior)).append("\n");
+        texto.append("     • ").append(periodo.deslocado(-12).rotuloMes()).append(": ").append(reaisCurto(anoAnterior)).append("\n");
         return texto.toString();
     }
 
@@ -113,7 +127,7 @@ public final class Relatorio {
         texto.append("\n");
 
         for (Campanha campanha : campanhas) {
-            texto.append("- ").append(nomeCurto(campanha.nome())).append(": ").append(reais(campanha.investimento()));
+            texto.append("* ").append(nomeCurto(campanha.nome())).append(": ").append(reais(campanha.investimento()));
             texto.append(textoLeads(campanha.leads()));
             texto.append("\n");
         }
