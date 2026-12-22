@@ -1,4 +1,4 @@
-# report-bot
+# ads-report-automation
 
 **Português** | [English](README.en.md)
 
