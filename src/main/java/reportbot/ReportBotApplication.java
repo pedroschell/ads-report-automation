@@ -103,19 +103,23 @@ public class ReportBotApplication implements CommandLineRunner {
             totalGoogle = totalGoogle + custo;
         }
 
-        double pauaAtual = investimentoPaua(periodo);
-        double pauaMesAnterior = investimentoPaua(periodo.deslocado(-1));
-        double pauaAnoAnterior = investimentoPaua(periodo.deslocado(-12));
+        String tituloContaExtra = null;
+        if (props.contaExtra() != null) {
+            tituloContaExtra = props.contaExtra().titulo();
+        }
+        double extraAtual = investimentoContaExtra(periodo);
+        double extraMesAnterior = investimentoContaExtra(periodo.deslocado(-1));
+        double extraAnoAnterior = investimentoContaExtra(periodo.deslocado(-12));
 
         Map<String, List<Campanha>> grupos = Relatorio.agrupar(campanhasMeta, props.grupos());
 
         return Relatorio.mensagem(grupos, props.planejado(), totalGoogle, destaques, periodo,
-                pauaAtual, pauaMesAnterior, pauaAnoAnterior);
+                tituloContaExtra, extraAtual, extraMesAnterior, extraAnoAnterior);
     }
 
-    /** Investimento da conta do Pauá, sem as campanhas de "excluir". NaN se a conta não estiver configurada. */
-    private double investimentoPaua(Periodo periodo) throws Exception {
-        ReportProperties.Paua config = props.paua();
+    /** Investimento da conta extra, sem as campanhas de "excluir". NaN se a conta não estiver configurada. */
+    private double investimentoContaExtra(Periodo periodo) throws Exception {
+        ReportProperties.ContaExtra config = props.contaExtra();
         if (config == null) {
             return Double.NaN;
         }

@@ -24,9 +24,10 @@ report:
   destaques:
     "[Produto A WhatsApp]": "WhatsApp"
 
-  # Bloco "Paua": soma a conta Meta inteira no periodo (atual / mes anterior / ano anterior),
+  # Conta extra (opcional): soma uma segunda conta Meta inteira no periodo (atual / mes anterior / ano anterior),
   # menos as campanhas cujo nome contem algum termo de "excluir".
-  paua:
+  conta-extra:
+    titulo: Produto C
     ad-account-id: act_000000000000000
     vault-slot: META_ACCESS_TOKEN__000000000000000_00000000000000000000000000000000
     excluir: ["contrata"]
