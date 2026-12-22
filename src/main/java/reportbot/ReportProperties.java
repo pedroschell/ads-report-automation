@@ -13,7 +13,7 @@ public record ReportProperties(
         Google google,
         List<Grupo> grupos,
         Map<String, String> destaques,
-        Paua paua,
+        ContaExtra contaExtra,
         Map<String, Double> planejado,
         boolean commitAutomatico) {
     /** Listas e mapas ausentes no YAML viram vazios. */
@@ -34,8 +34,9 @@ public record ReportProperties(
 
     public record Google(String customerId, String credenciaisEnv, String apiVersion) {}
 
-    public record Paua(String adAccountId, String vaultSlot, List<String> excluir) {
-        public Paua {
+    /** Segunda conta do Meta, somada inteira em um bloco próprio. Opcional. */
+    public record ContaExtra(String titulo, String adAccountId, String vaultSlot, List<String> excluir) {
+        public ContaExtra {
             if (excluir == null) {
                 excluir = List.of();
             }

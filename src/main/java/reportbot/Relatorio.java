@@ -68,25 +68,27 @@ public final class Relatorio {
     /** Report completo, com formatação do WhatsApp. */
     public static String mensagem(Map<String, List<Campanha>> grupos, Map<String, Double> planejado,
                                   double totalGoogle, Map<String, Double> destaques, Periodo periodo,
-                                  double pauaAtual, double pauaMesAnterior, double pauaAnoAnterior) {
+                                  String tituloContaExtra, double extraAtual, double extraMesAnterior,
+                                  double extraAnoAnterior) {
         StringBuilder texto = new StringBuilder();
         texto.append("Resultados por campanha:\n");
         texto.append("\n");
         texto.append("*Meta Ads*\n");
 
-        boolean pauaEscrito = false;
+        // Sem título configurado, o bloco da conta extra não aparece.
+        boolean extraEscrita = tituloContaExtra == null;
         for (Map.Entry<String, List<Campanha>> grupo : grupos.entrySet()) {
-            if (grupo.getKey().equals(OUTRAS)) {
+            if (grupo.getKey().equals(OUTRAS) && !extraEscrita) {
                 texto.append("\n");
-                texto.append(textoDoPaua(periodo, pauaAtual, pauaMesAnterior, pauaAnoAnterior));
-                pauaEscrito = true;
+                texto.append(textoDaContaExtra(tituloContaExtra, periodo, extraAtual, extraMesAnterior, extraAnoAnterior));
+                extraEscrita = true;
             }
             texto.append("\n");
             texto.append(textoDoGrupo(grupo.getKey(), grupo.getValue(), planejado, periodo));
         }
-        if (!pauaEscrito) {
+        if (!extraEscrita) {
             texto.append("\n");
-            texto.append(textoDoPaua(periodo, pauaAtual, pauaMesAnterior, pauaAnoAnterior));
+            texto.append(textoDaContaExtra(tituloContaExtra, periodo, extraAtual, extraMesAnterior, extraAnoAnterior));
         }
 
         texto.append("\n");
@@ -98,10 +100,11 @@ public final class Relatorio {
         return texto.toString();
     }
 
-    /** Bloco da venda de ingressos: mês atual, mês anterior e ano anterior. */
-    private static String textoDoPaua(Periodo periodo, double atual, double mesAnterior, double anoAnterior) {
+    /** Bloco da conta extra: mês atual, mês anterior e ano anterior. */
+    private static String textoDaContaExtra(String titulo, Periodo periodo, double atual, double mesAnterior,
+                                            double anoAnterior) {
         StringBuilder texto = new StringBuilder();
-        texto.append("*Pauá - Venda de Ingressos*:\n");
+        texto.append("*").append(titulo).append("*:\n");
         if (Double.isNaN(atual)) {
             texto.append("     • (conta ainda não configurada no bot)\n");
             return texto.toString();
